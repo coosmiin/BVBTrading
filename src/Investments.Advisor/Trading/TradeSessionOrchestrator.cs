@@ -31,24 +31,11 @@ namespace Investments.Advisor.Trading
 		{
 			_logger.LogInformation("Start transaction session");
 			
-			var getBetStocksTask = GetBvbStocks("BET");
-			var getBetAeroStocksTask = GetBvbStocks("BETAeRO");
-
-			Task.WaitAll(getBetStocksTask, getBetAeroStocksTask);
-
-			var betStocks = getBetStocksTask.Result;
-			var betAeroStocks = getBetAeroStocksTask.Result;
-
-			// Aprox. target ratio: 2/3 BET + 1/3 BETAeRO
-			// Doing buys sequentialy since the estimation risk is elimineted after first buy 
+			var betStocks = await GetBvbStocks("BET"); // we could try BETAeRO as well
 
 			// First, buy BET index
 			// Ratio is less than 2/3 to overcome the order value estimation risk as well
-			await BuyIndex(0.6m, betStocks, "REGS");
-
-			// Second, buy BETAeRO index
-			// Ratio should compensate the order value estimation risk
-			await BuyIndex(0.75m, betAeroStocks, "XRS1");
+			await BuyIndex(0.75m, betStocks, "REGS"); // or XRS1 for BETAeRO
 
 			_logger.LogInformation("Session completed!");
 
