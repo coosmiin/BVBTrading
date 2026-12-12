@@ -33,8 +33,7 @@ namespace Investments.Advisor.Trading
 			
 			var betStocks = await GetBvbStocks("BET"); // we could try BETAeRO as well
 
-			// First, buy BET index
-			// Ratio is less than 2/3 to overcome the order value estimation risk as well
+			// Ratio should compensate the order value estimation risk
 			await BuyIndex(0.75m, betStocks, "REGS"); // or XRS1 for BETAeRO
 
 			_logger.LogInformation("Session completed!");
